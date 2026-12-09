@@ -43,6 +43,10 @@ Rather than relying on predefined workflows, the agent dynamically selects and o
 | Evaluation | pytest, Python evaluation runner, JSONL datasets, fault injection |
 | Observability | Azure Foundry Azure Monitor, tracing |
 | Containerization | Docker, Docker Compose |
+| Cloud Hosting | Azure Static Web Apps (frontend), Azure App Service Linux (API), Azure Database for PostgreSQL Flexible Server |
+| Infrastructure as Code | Azure Bicep |
+| CI/CD | GitHub Actions, OIDC federated login (no stored Azure secrets) |
+| Identity & Access | Microsoft Entra ID, Managed Identity (passwordless PostgreSQL, Foundry and Content Safety access) |
 
 
 ## Example Scenarios

@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
-      - run: pip install '.[dev]'
+      - run: pip install -c constraints.txt '.[dev]'
       - run: alembic upgrade head
         env:
           DATABASE_URL: postgresql+psycopg://shop:local-test-only@localhost:5432/shop_test

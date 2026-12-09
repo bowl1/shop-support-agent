@@ -7,9 +7,9 @@ RUN npm run build
 
 FROM python:3.11-slim
 WORKDIR /app
-COPY pyproject.toml ./
+COPY pyproject.toml constraints.txt ./
 COPY app ./app
-RUN pip install --no-cache-dir .
+RUN pip install --no-cache-dir -c constraints.txt .
 COPY alembic ./alembic
 COPY alembic.ini ./
 COPY data ./data

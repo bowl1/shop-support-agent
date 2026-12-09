@@ -10,3 +10,4 @@ infra/.state/
 *.egg-info/
 .DS_Store
 *.log
+build/

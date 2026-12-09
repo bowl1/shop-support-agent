@@ -9,7 +9,7 @@ ROOT=Path(__file__).resolve().parents[1]
 output=ROOT/'artifacts'/'backend'
 if output.exists():shutil.rmtree(output)
 output.mkdir(parents=True)
-subprocess.run([sys.executable,'-m','pip','install','--disable-pip-version-check','--target',str(output/'.python_packages/lib/site-packages'),'.'],cwd=ROOT,check=True)
+subprocess.run([sys.executable,'-m','pip','install','--disable-pip-version-check','--constraint',str(ROOT/'constraints.txt'),'--target',str(output/'.python_packages/lib/site-packages'),'.'],cwd=ROOT,check=True)
 for name in ('app','data','alembic'):
     shutil.copytree(ROOT/name,output/name,ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
 for name in ('alembic.ini',):shutil.copy2(ROOT/name,output/name)

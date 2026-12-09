@@ -24,14 +24,13 @@ F1 can sleep and has shared compute quotas. This is a portfolio deployment, with
 
 ## Publishing
 
-Initial release: Azure CLI deployment. GitHub Actions currently cannot start because the account reports failed payments or a spending limit. Resolve this in GitHub **Billing & plans**, then manually dispatch both release workflows to validate OIDC publishing. The repository and Azure role assignments are configured; CI/CD has not yet been verified end to end.
-
+Initial release: Azure CLI deployment. Since 2026-12-09, releases run through GitHub Actions with OIDC: both release workflows were manually dispatched and completed successfully (frontend upload; backend tests, ZIP deploy and API/database verification).
 
 Frontend: https://agreeable-sand-077ff920f.8.azurestaticapps.net
 
 API: https://hygge-app-3zp2xvsue44cq.azurewebsites.net
 
-Private repository: [bowl1/shop-support-agent](https://github.com/bowl1/shop-support-agent).
+Repository: [bowl1/shop-support-agent](https://github.com/bowl1/shop-support-agent).
 
 - `frontend-deploy.yml`: lint/build React, then upload `frontend/dist` to Static Web Apps.
 - `backend-deploy.yml`: run SQLite tests, build dependencies on Linux, ZIP-deploy the API, verify API and seeded data.

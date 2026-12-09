@@ -24,7 +24,7 @@ from app.db import Base  # noqa: E402
 from app import chat_db  # noqa: F401, E402
 
 target_metadata = Base.metadata
-config.set_main_option("sqlalchemy.url", load_settings().database_url)
+config.set_main_option("sqlalchemy.url", load_settings().database_url.replace("%", "%%"))
 
 # other values from the config, defined by the needs of env.py,
 # can be acquired:

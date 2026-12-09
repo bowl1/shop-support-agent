@@ -58,3 +58,15 @@ CORS permits only the deployed frontend origin. The browser calls the API direct
 Expired sessions are removed by `python -m app.cleanup` under an operator identity with the corresponding database permissions. No recurring cleanup job is provisioned. Monitor database growth and run cleanup regularly. Reapplying the infrastructure template does not delete obsolete firewall rules; review them after an App Service plan change.
 
 Roll back application code by rerunning a previous successful release commit. Database migrations require their own reviewed recovery plan; do not assume application rollback reverses a migration. Backups are retained for seven days.
+
+## Release verification · 2026-12-09
+
+- SQLite: 55 tests passed. Isolated PostgreSQL 17: all migrations and 55 tests passed.
+- Frontend lint/build passed; deployed JavaScript points to the Azure API.
+- Cloud database: 5 customers, 9 products, 10 orders; 15 scenario variants readable.
+- Actual Foundry run retrieved policy R-1 and proposed DKK 899.00 for order 10482.
+- Cross-session confirmation returned 404; duplicate confirmation returned the same action ID.
+- Prompt Shields blocked an injection before any tool execution. Exact-origin CORS checks passed.
+- Application Insights ingestion was queried successfully.
+
+One other live run reached the 45-second agent budget and returned `incomplete` without creating an action. This release has functional cloud verification, not a latency or availability guarantee.

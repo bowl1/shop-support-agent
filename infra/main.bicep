@@ -85,8 +85,9 @@ resource settings 'Microsoft.Web/sites/config@2024-11-01' = {
   properties: {
     FRONTEND_ORIGINS: 'https://${frontend.properties.defaultHostname}'
     SERVE_FRONTEND: 'false'
+    WEBSITE_WARMUP_PATH: '/health'
     DATABASE_AUTHENTICATION: 'ManagedIdentity'
-    DATABASE_URL: 'postgresql+psycopg://hygge_app@${postgres.properties.fullyQualifiedDomainName}:5432/hygge?sslmode=verify-full&sslrootcert=/etc/ssl/certs/ca-certificates.crt'
+    DATABASE_URL: 'postgresql+psycopg://hygge_app@${postgres.properties.fullyQualifiedDomainName}:5432/hygge?connect_timeout=10&sslmode=verify-full&sslrootcert=/etc/ssl/certs/ca-certificates.crt'
     FOUNDRY_PROJECT_ENDPOINT: foundryProjectEndpoint
     FOUNDRY_AGENT_VERSION: foundryAgentVersion
     CONTENT_SAFETY_ENDPOINT: contentSafetyEndpoint

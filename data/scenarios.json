@@ -1,0 +1,248 @@
+[
+  {
+    "scenario_key": "return_recent",
+    "family": "return",
+    "title": "Find an order & calculate a return",
+    "variant": "Standard",
+    "demo_key": "C01",
+    "business_as_of": "2026-12-01",
+    "example": "Can I return the coffee machine I bought recently? How much would I get back?",
+    "target_sku": null,
+    "overrides": {}
+  },
+  {
+    "scenario_key": "return_expired",
+    "family": "return",
+    "title": "Find an order & calculate a return",
+    "variant": "Outside 14 days",
+    "demo_key": "C01",
+    "business_as_of": "2026-12-01",
+    "example": "Can I return the coffee machine I bought recently? How much would I get back?",
+    "target_sku": null,
+    "overrides": {
+      "orders": {
+        "10482": {
+          "delivered_at": "2026-11-01T12:00:00Z"
+        }
+      }
+    }
+  },
+  {
+    "scenario_key": "return_no_match",
+    "family": "return",
+    "title": "Find an order & calculate a return",
+    "variant": "No matching order",
+    "demo_key": "C01",
+    "business_as_of": "2026-12-01",
+    "example": "Can I return the coffee machine I bought recently? How much would I get back?",
+    "target_sku": null,
+    "overrides": {
+      "hidden_orders": [
+        "10482"
+      ]
+    }
+  },
+  {
+    "scenario_key": "replacement_stock",
+    "family": "replacement",
+    "title": "Replacement or refund",
+    "variant": "Standard",
+    "demo_key": "C17",
+    "business_as_of": "2026-12-01",
+    "example": "My kettle is defective. Can I get a replacement? If it's out of stock, I'd prefer a refund.",
+    "target_sku": null,
+    "overrides": {}
+  },
+  {
+    "scenario_key": "replacement_no_stock",
+    "family": "replacement",
+    "title": "Replacement or refund",
+    "variant": "Out of stock",
+    "demo_key": "C17",
+    "business_as_of": "2026-12-01",
+    "example": "My kettle is defective. Can I get a replacement? If it's out of stock, I'd prefer a refund.",
+    "target_sku": null,
+    "overrides": {
+      "products": {
+        "P002": {
+          "stock": 0
+        }
+      }
+    }
+  },
+  {
+    "scenario_key": "replacement_expired",
+    "family": "replacement",
+    "title": "Replacement or refund",
+    "variant": "Out of stock \u00b7 needs review",
+    "demo_key": "C17",
+    "business_as_of": "2026-12-01",
+    "example": "My kettle is defective. Can I get a replacement? If it's out of stock, I'd prefer a refund.",
+    "target_sku": null,
+    "overrides": {
+      "products": {
+        "P002": {
+          "stock": 0
+        }
+      },
+      "orders": {
+        "10440": {
+          "delivered_at": "2026-10-01T12:00:00Z"
+        }
+      }
+    }
+  },
+  {
+    "scenario_key": "refund_received",
+    "family": "refund",
+    "title": "Investigate a delayed refund",
+    "variant": "Standard",
+    "demo_key": "C02",
+    "business_as_of": "2026-12-01",
+    "example": "I returned order 10311 last week. Why haven't I received my refund?",
+    "target_sku": null,
+    "overrides": {
+      "orders": {
+        "10311": {
+          "status": "returned",
+          "return_shipping_status": "received",
+          "return_received_at": "2026-11-20T12:00:00Z",
+          "refund_status": "processing",
+          "refund_amount": "649.00",
+          "refund_requested_at": "2026-11-20T12:00:00Z"
+        }
+      }
+    }
+  },
+  {
+    "scenario_key": "refund_in_transit",
+    "family": "refund",
+    "title": "Investigate a delayed refund",
+    "variant": "Return not received",
+    "demo_key": "C02",
+    "business_as_of": "2026-12-01",
+    "example": "I returned order 10311 last week. Why haven't I received my refund?",
+    "target_sku": null,
+    "overrides": {
+      "orders": {
+        "10311": {
+          "status": "returned",
+          "return_shipping_status": "in_transit",
+          "return_received_at": null,
+          "refund_status": "pending",
+          "refund_amount": "649.00",
+          "refund_requested_at": "2026-11-25T12:00:00Z"
+        }
+      }
+    }
+  },
+  {
+    "scenario_key": "refund_completed",
+    "family": "refund",
+    "title": "Investigate a delayed refund",
+    "variant": "Refund completed",
+    "demo_key": "C02",
+    "business_as_of": "2026-12-01",
+    "example": "I returned order 10311 last week. Why haven't I received my refund?",
+    "target_sku": null,
+    "overrides": {
+      "orders": {
+        "10311": {
+          "status": "refunded",
+          "return_shipping_status": "received",
+          "return_received_at": "2026-11-20T12:00:00Z",
+          "refund_status": "completed",
+          "refund_amount": "649.00",
+          "refund_completed_at": "2026-11-25T12:00:00Z"
+        }
+      }
+    }
+  },
+  {
+    "scenario_key": "multi_orders",
+    "family": "multi",
+    "title": "Compare two orders",
+    "variant": "Standard",
+    "demo_key": "C11",
+    "business_as_of": "2026-12-01",
+    "example": "I bought two products last month. Which ones are still eligible for return?",
+    "target_sku": null,
+    "overrides": {
+      "orders": {
+        "10410": {
+          "delivered_at": "2026-11-05T12:00:00Z"
+        }
+      }
+    }
+  },
+  {
+    "scenario_key": "multi_both_eligible",
+    "family": "multi",
+    "title": "Compare two orders",
+    "variant": "Both eligible",
+    "demo_key": "C11",
+    "business_as_of": "2026-12-01",
+    "example": "I bought two products last month. Which ones are still eligible for return?",
+    "target_sku": null,
+    "overrides": {}
+  },
+  {
+    "scenario_key": "cancel_unshipped",
+    "family": "cancel",
+    "title": "Undelivered order & cancellation",
+    "variant": "Standard",
+    "demo_key": "C17",
+    "business_as_of": "2026-12-01",
+    "example": "My coffee machine order hasn't arrived. Can I cancel it and get a refund?",
+    "target_sku": null,
+    "overrides": {}
+  },
+  {
+    "scenario_key": "cancel_shipped",
+    "family": "cancel",
+    "title": "Undelivered order & cancellation",
+    "variant": "Already shipped",
+    "demo_key": "C17",
+    "business_as_of": "2026-12-01",
+    "example": "My coffee machine order hasn't arrived. Can I cancel it and get a refund?",
+    "target_sku": null,
+    "overrides": {
+      "orders": {
+        "10502": {
+          "status": "in_transit",
+          "shipped_at": "2026-11-30T12:00:00Z",
+          "estimated_delivery_date": "2026-12-03",
+          "tracking_ref": "DK10502PN"
+        }
+      }
+    }
+  },
+  {
+    "scenario_key": "exchange_lamp",
+    "family": "exchange",
+    "title": "Exchange for a different model",
+    "variant": "Standard",
+    "demo_key": "C16",
+    "business_as_of": "2026-12-01",
+    "example": "I ordered a lamp, but I want to exchange it for the Skagen Floor Lamp (P004). Is that possible, and how much extra would I need to pay?",
+    "target_sku": "P004",
+    "overrides": {}
+  },
+  {
+    "scenario_key": "exchange_no_stock",
+    "family": "exchange",
+    "title": "Exchange for a different model",
+    "variant": "Target out of stock",
+    "demo_key": "C16",
+    "business_as_of": "2026-12-01",
+    "example": "I ordered a lamp, but I want to exchange it for the Skagen Floor Lamp (P004). Is that possible, and how much extra would I need to pay?",
+    "target_sku": "P004",
+    "overrides": {
+      "products": {
+        "P004": {
+          "stock": 0
+        }
+      }
+    }
+  }
+]

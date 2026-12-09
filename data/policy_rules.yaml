@@ -1,0 +1,17 @@
+version: '1.2'
+return_days: 14
+refund_business_days: 5
+business_timezone: Europe/Copenhagen
+currency: DKK
+policies:
+  S-1: Shipping status
+  S-2: Delivery investigation
+  S-3: Shipping damage
+  S-4: Cancellation before shipment
+  R-1: Return period
+  R-2: Refund after inspection
+  R-3: Missing information
+  R-4: Refund processing time
+  R-5: Exchange conditions and price estimates
+  W-1: Product quality
+  W-2: Product safety

@@ -1,0 +1,41 @@
+name: Deploy backend
+on:
+  push:
+    branches: [main]
+    paths: ['app/**', 'data/**', 'alembic/**', 'alembic.ini', 'pyproject.toml', 'scripts/**', '.github/workflows/backend-deploy.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: backend-production
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install '.[dev]'
+      - run: pytest -q
+        env:
+          TEST_DATABASE_URL: ''
+      - run: python scripts/package_backend.py
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Deploy API ZIP
+        env:
+          AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+          AZURE_WEBAPP_NAME: ${{ vars.AZURE_WEBAPP_NAME }}
+        run: az webapp deploy --resource-group "$AZURE_RESOURCE_GROUP" --name "$AZURE_WEBAPP_NAME" --src-path artifacts/backend.zip --type zip --clean true --output none
+      - name: Verify API and database
+        env:
+          API_URL: ${{ vars.VITE_API_URL }}
+        run: python scripts/check_deployment.py

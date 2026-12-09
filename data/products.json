@@ -1,0 +1,65 @@
+[
+  {
+    "sku": "P001",
+    "name": "Aarhus Espresso Machine",
+    "price": "899.00",
+    "is_electrical": true,
+    "stock": 12
+  },
+  {
+    "sku": "P002",
+    "name": "Fjord Electric Kettle",
+    "price": "449.00",
+    "is_electrical": true,
+    "stock": 30
+  },
+  {
+    "sku": "P006",
+    "name": "Morgen Toaster",
+    "price": "399.00",
+    "is_electrical": true,
+    "stock": 0
+  },
+  {
+    "sku": "P010",
+    "name": "Uld Wool Throw",
+    "price": "649.00",
+    "is_electrical": false,
+    "stock": 6
+  },
+  {
+    "sku": "P012",
+    "name": "Kaffe Mug Set",
+    "price": "199.00",
+    "is_electrical": false,
+    "stock": 40
+  },
+  {
+    "sku": "P013",
+    "name": "Glas Carafe",
+    "price": "249.00",
+    "is_electrical": false,
+    "stock": 22
+  },
+  {
+    "sku": "P015",
+    "name": "Cloud Cushion",
+    "price": "229.00",
+    "is_electrical": false,
+    "stock": 14
+  },
+  {
+    "sku": "P003",
+    "name": "Nordlys Desk Lamp",
+    "price": "599.00",
+    "is_electrical": true,
+    "stock": 8
+  },
+  {
+    "sku": "P004",
+    "name": "Skagen Floor Lamp",
+    "price": "1299.00",
+    "is_electrical": true,
+    "stock": 4
+  }
+]

@@ -26,7 +26,7 @@ F1 can sleep and has shared compute quotas. This is a portfolio deployment, with
 
 Initial release: Azure CLI deployment. Since 2026-12-09, releases run through GitHub Actions with OIDC: both release workflows were manually dispatched and completed successfully (frontend upload; backend tests, ZIP deploy and API/database verification).
 
-Frontend: https://agreeable-sand-077ff920f.8.azurestaticapps.net
+Frontend: https://hygge-customer-support.bowen-dev.dk (custom domain; default hostname https://agreeable-sand-077ff920f.8.azurestaticapps.net)
 
 API: https://hygge-app-3zp2xvsue44cq.azurewebsites.net
 
@@ -48,7 +48,7 @@ The API uses its system-assigned identity for PostgreSQL, Foundry and Prompt Shi
 
 Bootstrap sequence: create infrastructure → grant AI data-plane roles → register the API identity with `pgaadauth_create_principal_with_oid` in `postgres` → migrate/seed `hygge` as the Entra administrator → execute `sql/grant-app-access.sql` → configure GitHub variables → publish. The runtime can read the business catalog and write conversation/action tables; it cannot change the schema or catalog. For later migrations, grant any new runtime permissions explicitly.
 
-CORS permits only the deployed frontend origin. The browser calls the API directly with bearer session tokens; no Static Web Apps API proxy or shared cookies are used. When adding a custom domain, update `FRONTEND_ORIGINS` and rebuild with the exact HTTPS API origin.
+CORS permits only the deployed frontend origins: the custom domain and the default Static Web Apps hostname (`customFrontendHostname` in `main.bicep`). The browser calls the API directly with bearer session tokens; no Static Web Apps API proxy or shared cookies are used. The custom domain is a CNAME at the DNS provider pointing to the default hostname, bound in Static Web Apps with CNAME validation. When adding another domain, update `customFrontendHostname`/`FRONTEND_ORIGINS`; a frontend rebuild is needed only if the API origin changes.
 
 ## Operations
 

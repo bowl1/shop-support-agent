@@ -11,6 +11,9 @@ Hygge Support is an agentic AI application that helps customers investigate orde
 
 Rather than relying on predefined workflows, the agent dynamically selects and orchestrates tools based on user intent, conversation context, and intermediate execution results.
 
+**Try it online:** [hygge-customer-support.bowen-dev.dk](https://hygge-customer-support.bowen-dev.dk)
+
+
 
 ## Live Demo
 

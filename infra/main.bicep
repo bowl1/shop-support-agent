@@ -12,6 +12,8 @@ param foundryAgentVersion string
 param contentSafetyEndpoint string
 @secure()
 param applicationInsightsConnectionString string = ''
+@description('Custom frontend hostname bound to the Static Web App (empty to use only the default hostname).')
+param customFrontendHostname string = 'hygge-customer-support.bowen-dev.dk'
 var suffix = uniqueString(resourceGroup().id)
 var githubSubject = '${split(githubRepository, '/')[0]}@${githubOwnerId}/${split(githubRepository, '/')[1]}@${githubRepositoryId}'
 resource plan 'Microsoft.Web/serverfarms@2024-11-01' = {
@@ -83,7 +85,7 @@ resource settings 'Microsoft.Web/sites/config@2024-11-01' = {
   parent: app
   name: 'appsettings'
   properties: {
-    FRONTEND_ORIGINS: 'https://${frontend.properties.defaultHostname}'
+    FRONTEND_ORIGINS: empty(customFrontendHostname) ? 'https://${frontend.properties.defaultHostname}' : 'https://${customFrontendHostname},https://${frontend.properties.defaultHostname}'
     SERVE_FRONTEND: 'false'
     WEBSITE_WARMUP_PATH: '/health'
     DATABASE_AUTHENTICATION: 'ManagedIdentity'
